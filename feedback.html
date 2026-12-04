@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="College TechFest — Share your event feedback and rating.">
+  <title>Event Feedback | College TechFest</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .rating-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.35rem;
+    }
+    .rating-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .rating-option input {
+      accent-color: #a3e635;
+      cursor: pointer;
+    }
+    .error-msg {
+      color: #f87171;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+    .success-banner {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      background: rgba(163, 230, 53, 0.14);
+      border: 1px solid #a3e635;
+      color: #ecfccb;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Navbar (Matches index.html) -->
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html#home" aria-label="TechFest home">
+        <span class="brand-mark">T.</span>
+        <span>TECHFEST <small>College Innovation festival</small></span>
+      </a>
+      <nav class="links" id="site-nav" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#events">Events</a>
+        <a href="index.html#schedule">Schedule</a>
+        <a href="index.html#gallery">Gallery</a>
+        <a href="feedback.html" aria-current="page">Feedback</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="index.html#register">Join the fest ↗</a>
+        <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" id="feedback">
+      <div class="wrap contact-grid">
+        <div>
+          <span class="eyebrow">Participant Voice · PE G-2</span>
+          <h1>Rate your <br><span class="hl">TechFest</span> experience.</h1>
+          <p class="lead">Select the event you attended, rate your overall experience, and share suggestions to help us make the next edition even better.</p>
+          <div class="notice">
+            Frontend-only demonstration: Responses are validated in your browser without sending data to an external server.
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="feedback-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="participant-name">Participant Name *</label>
+              <input id="participant-name" name="participantName" type="text" required placeholder="Enter your full name">
+              <span class="error-msg" id="name-error">Please enter your name.</span>
+            </div>
+
+            <div class="field">
+              <label for="event-select">Select Event *</label>
+              <select id="event-select" name="eventSelect" required>
+                <option value="">-- Choose an event --</option>
+                <option value="CodeSprint">CodeSprint</option>
+                <option value="Pixel Perfect">Pixel Perfect</option>
+                <option value="InnovateX">InnovateX</option>
+                <option value="Cyber Quest">Cyber Quest</option>
+                <option value="RoboRally">RoboRally</option>
+                <option value="TechTalk Live">TechTalk Live</option>
+              </select>
+              <span class="error-msg" id="event-error">Please select an event.</span>
+            </div>
+
+            <div class="field">
+              <label>Overall Rating (1 to 5) *</label>
+              <div class="rating-group" role="radiogroup" aria-label="Event Rating">
+                <label class="rating-option"><input type="radio" name="rating" value="1"> 1 ★</label>
+                <label class="rating-option"><input type="radio" name="rating" value="2"> 2 ★</label>
+                <label class="rating-option"><input type="radio" name="rating" value="3"> 3 ★</label>
+                <label class="rating-option"><input type="radio" name="rating" value="4"> 4 ★</label>
+                <label class="rating-option"><input type="radio" name="rating" value="5"> 5 ★</label>
+              </div>
+              <span class="error-msg" id="rating-error">Please choose a rating between 1 and 5.</span>
+            </div>
+
+            <div class="field">
+              <label for="comments">Comments &amp; Suggestions *</label>
+              <textarea id="comments" name="comments" rows="4" required placeholder="Share what you liked or what could be improved..."></textarea>
+              <span class="error-msg" id="comments-error">Please enter your feedback comments (at least 10 characters).</span>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Submit Feedback ↗</button>
+          </form>
+
+          <div class="success-banner" id="feedback-success" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section" style="padding-top: 1.5rem; padding-bottom: 2rem;">
+    <div class="wrap" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <div><strong>College TechFest · PE G-2</strong> — Event Feedback &amp; Rating</div>
+      <div>
+        <a href="index.html">Home</a> ·
+        <a href="index.html#events">Events</a> ·
+        <a href="feedback.html">Feedback</a> ·
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('feedback-form');
+    const successBanner = document.getElementById('feedback-success');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      successBanner.style.display = 'none';
+
+      const nameVal = document.getElementById('participant-name').value.trim();
+      const eventVal = document.getElementById('event-select').value;
+      const ratingChecked = document.querySelector('input[name="rating"]:checked');
+      const commentsVal = document.getElementById('comments').value.trim();
+
+      let isValid = true;
+
+      document.getElementById('name-error').style.display = nameVal ? 'none' : 'block';
+      if (!nameVal) isValid = false;
+
+      document.getElementById('event-error').style.display = eventVal ? 'none' : 'block';
+      if (!eventVal) isValid = false;
+
+      document.getElementById('rating-error').style.display = ratingChecked ? 'none' : 'block';
+      if (!ratingChecked) isValid = false;
+
+      document.getElementById('comments-error').style.display = commentsVal.length >= 10 ? 'none' : 'block';
+      if (commentsVal.length < 10) isValid = false;
+
+      if (!isValid) return;
+
+      successBanner.innerHTML =
+        `<strong>Thank you, ${nameVal}!</strong> Your <strong>${ratingChecked.value}/5 ★</strong> rating and feedback for <strong>${eventVal}</strong> have been recorded (demo mode).`;
+      successBanner.style.display = 'block';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="College TechFest — Share your event feedback and rating.">
+  <title>Event Feedback | College TechFest</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .rating-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.35rem;
+    }
+    .rating-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .rating-option input {
+      accent-color: #a3e635;
+      cursor: pointer;
+    }
+    .error-msg {
+      color: #f87171;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+    .success-banner {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      background: rgba(163, 230, 53, 0.14);
+      border: 1px solid #a3e635;
+      color: #ecfccb;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Navbar (Matches index.html) -->
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html#home" aria-label="TechFest home">
+        <span class="brand-mark">T.</span>
+        <span>TECHFEST <small>College Innovation festival</small></span>
+      </a>
+      <nav class="links" id="site-nav" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#events">Events</a>
+        <a href="index.html#schedule">Schedule</a>
+        <a href="index.html#gallery">Gallery</a>
+        <a href="feedback.html" aria-current="page">Feedback</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="index.html#register">Join the fest ↗</a>
+        <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" id="feedback">
+      <div class="wrap contact-grid">
+        <div>
+          <span class="eyebrow">Participant Voice · PE G-2</span>
+          <h1>Rate your <br><span class="hl">TechFest</span> experience.</h1>
+          <p class="lead">Select the event you attended, rate your overall experience, and share suggestions to help us make the next edition even better.</p>
+          <div class="notice">
+            Frontend-only demonstration: Responses are validated in your browser without sending data to an external server.
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="feedback-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="participant-name">Participant Name *</label>
+              <input id="participant-name" name="participantName" type="text" required placeholder="Enter your full name">
+              <span class="error-msg" id="name-error">Please enter your name.</span>
+            </div>
+
+            <div class="field">
+              <label for="event-select">Select Event *</label>
+              <select id="event-select" name="eventSelect" required>
+                <option value="">-- Choose an event --</option>
+                <option value="CodeSprint">CodeSprint</option>
+                <option value="Pixel Perfect">Pixel Perfect</option>
+                <option value="InnovateX">InnovateX</option>
+                <option value="Cyber Quest">Cyber Quest</option>
+                <option value="RoboRally">RoboRally</option>
+                <option value="TechTalk Live">TechTalk Live</option>
+              </select>
+              <span class="error-msg" id="event-error">Please select an event.</span>
+            </div>
+
+            <div class="field">
+              <label>Overall Rating (1 to 5) *</label>
+              <div class="rating-group" role="radiogroup" aria-label="Event Rating">
+                <label class="rating-option"><input type="radio" name="rating" value="1"> 1 ★</label>
+                <label class="rating-option"><input type="radio" name="rating" value="2"> 2 ★</label>
+                <label class="rating-option"><input type="radio" name="rating" value="3"> 3 ★</label>
+                <label class="rating-option"><input type="radio" name="rating" value="4"> 4 ★</label>
+                <label class="rating-option"><input type="radio" name="rating" value="5"> 5 ★</label>
+              </div>
+              <span class="error-msg" id="rating-error">Please choose a rating between 1 and 5.</span>
+            </div>
+
+            <div class="field">
+              <label for="comments">Comments &amp; Suggestions *</label>
+              <textarea id="comments" name="comments" rows="4" required placeholder="Share what you liked or what could be improved..."></textarea>
+              <span class="error-msg" id="comments-error">Please enter your feedback comments (at least 10 characters).</span>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Submit Feedback ↗</button>
+          </form>
+
+          <div class="success-banner" id="feedback-success" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section" style="padding-top: 1.5rem; padding-bottom: 2rem;">
+    <div class="wrap" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <div><strong>College TechFest · PE G-2</strong> — Event Feedback &amp; Rating</div>
+      <div>
+        <a href="index.html">Home</a> ·
+        <a href="index.html#events">Events</a> ·
+        <a href="feedback.html">Feedback</a> ·
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('feedback-form');
+    const successBanner = document.getElementById('feedback-success');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      successBanner.style.display = 'none';
+
+      const nameVal = document.getElementById('participant-name').value.trim();
+      const eventVal = document.getElementById('event-select').value;
+      const ratingChecked = document.querySelector('input[name="rating"]:checked');
+      const commentsVal = document.getElementById('comments').value.trim();
+
+      let isValid = true;
+
+      document.getElementById('name-error').style.display = nameVal ? 'none' : 'block';
+      if (!nameVal) isValid = false;
+
+      document.getElementById('event-error').style.display = eventVal ? 'none' : 'block';
+      if (!eventVal) isValid = false;
+
+      document.getElementById('rating-error').style.display = ratingChecked ? 'none' : 'block';
+      if (!ratingChecked) isValid = false;
+
+      document.getElementById('comments-error').style.display = commentsVal.length >= 10 ? 'none' : 'block';
+      if (commentsVal.length < 10) isValid = false;
+
+      if (!isValid) return;
+
+      successBanner.innerHTML =
+        `<strong>Thank you, ${nameVal}!</strong> Your <strong>${ratingChecked.value}/5 ★</strong> rating and feedback for <strong>${eventVal}</strong> have been recorded (demo mode).`;
+      successBanner.style.display = 'block';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
