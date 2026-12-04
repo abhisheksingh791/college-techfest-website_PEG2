@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="College TechFest — Contact the organising team, venue details and enquiry form.">
+  <title>Contact Us | College TechFest</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .error-msg {
+      color: #f87171;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+    .success-banner {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      background: rgba(163, 230, 53, 0.14);
+      border: 1px solid #a3e635;
+      color: #ecfccb;
+    }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Navbar -->
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html#home" aria-label="TechFest home">
+        <span class="brand-mark">T.</span>
+        <span>TECHFEST <small>College Innovation festival</small></span>
+      </a>
+      <nav class="links" id="site-nav" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#events">Events</a>
+        <a href="index.html#schedule">Schedule</a>
+        <a href="index.html#gallery">Gallery</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="index.html#register">Join the fest ↗</a>
+        <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Get in Touch · PE G-2</span>
+            <h1>Contact &amp; <span class="hl">Venue Info.</span></h1>
+          </div>
+          <p>Have questions about registrations, events, or campus access? Reach out to the TechFest organising team.</p>
+        </div>
+
+        <!-- Contact Details, Venue & Social Cards -->
+        <div class="grid-3" style="margin-bottom: 2.5rem;">
+          <div class="card">
+            <span class="pill">Helpdesk</span>
+            <div class="card-icon">✉</div>
+            <h3>Contact Details</h3>
+            <p><strong>Email:</strong> techfest@college-demo.edu<br>
+               <strong>Phone:</strong> +91 98765 43210<br>
+               <strong>Hours:</strong> Mon–Sat, 9:30 AM – 5:30 PM</p>
+          </div>
+
+          <div class="card">
+            <span class="pill">Location</span>
+            <div class="card-icon">⌘</div>
+            <h3>Event Venue</h3>
+            <p><strong>Main Auditorium &amp; Tech Labs</strong><br>
+               Innovation Block, Campus North Wing<br>
+               Reporting desk opens at 08:30 AM.</p>
+          </div>
+
+          <div class="card">
+            <span class="pill">Community</span>
+            <div class="card-icon">↗</div>
+            <h3>Social Links</h3>
+            <p>Follow official fest announcements and live updates:</p>
+            <div class="social-row">
+              <a class="btn btn-ghost" href="#instagram" aria-label="Instagram placeholder">Instagram</a>
+              <a class="btn btn-ghost" href="#linkedin" aria-label="LinkedIn placeholder">LinkedIn</a>
+              <a class="btn btn-ghost" href="#github" aria-label="GitHub placeholder">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Front-end Contact Form -->
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow">Direct Enquiry</span>
+            <h2>Send us a <br>message.</h2>
+            <p class="lead">Fill out the form and our student coordinators will get back to you shortly.</p>
+            <div class="notice">
+              Frontend demo form: Validates all required fields in the browser without storing personal data.
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="contact-form" class="form-grid" novalidate>
+              <div class="field">
+                <label for="c-name">Full Name *</label>
+                <input id="c-name" type="text" required placeholder="Your full name">
+                <span class="error-msg" id="c-name-err">Please enter your name.</span>
+              </div>
+
+              <div class="field">
+                <label for="c-email">Email Address *</label>
+                <input id="c-email" type="email" required placeholder="you@example.com">
+                <span class="error-msg" id="c-email-err">Please enter a valid email address.</span>
+              </div>
+
+              <div class="field">
+                <label for="c-subject">Subject *</label>
+                <input id="c-subject" type="text" required placeholder="Event query / Registration help">
+                <span class="error-msg" id="c-subject-err">Please enter a subject.</span>
+              </div>
+
+              <div class="field">
+                <label for="c-message">Message *</label>
+                <textarea id="c-message" rows="4" required placeholder="Write your message here..."></textarea>
+                <span class="error-msg" id="c-message-err">Please enter a message (minimum 10 characters).</span>
+              </div>
+
+              <button class="btn btn-primary" type="submit">Send Message ↗</button>
+            </form>
+
+            <div class="success-banner" id="c-success" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section" style="padding-top: 1.5rem; padding-bottom: 2rem;">
+    <div class="wrap" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <div><strong>College TechFest · PE G-2</strong> — Contact Us</div>
+      <div>
+        <a href="index.html">Home</a> ·
+        <a href="index.html#events">Events</a> ·
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById('contact-form');
+    const cSuccess = document.getElementById('c-success');
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      cSuccess.style.display = 'none';
+
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const subject = document.getElementById('c-subject').value.trim();
+      const message = document.getElementById('c-message').value.trim();
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      let ok = true;
+      document.getElementById('c-name-err').style.display = name ? 'none' : 'block';
+      if (!name) ok = false;
+
+      document.getElementById('c-email-err').style.display = emailValid ? 'none' : 'block';
+      if (!emailValid) ok = false;
+
+      document.getElementById('c-subject-err').style.display = subject ? 'none' : 'block';
+      if (!subject) ok = false;
+
+      document.getElementById('c-message-err').style.display = message.length >= 10 ? 'none' : 'block';
+      if (message.length < 10) ok = false;
+
+      if (!ok) return;
+
+      cSuccess.innerHTML = `<strong>Message sent, ${name}!</strong> We have received your enquiry regarding <strong>${subject}</strong> (demo mode).`;
+      cSuccess.style.display = 'block';
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
