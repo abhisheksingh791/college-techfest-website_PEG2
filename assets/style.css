@@ -105,3 +105,5 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
  .floating-note{left:14px;right:14px;bottom:14px}
 }
 .event-card .pill{align-self:flex-start}
+.event-filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.event-card[hidden]{display:none}
