@@ -1,5 +1,36 @@
 
 document.addEventListener('DOMContentLoaded',()=>{
+  // Dark and light theme
+  const themeKey = 'techfest-theme';
+  const savedTheme = localStorage.getItem(themeKey);
+  const initialTheme = savedTheme === 'light' ? 'light' : 'dark';
+
+  document.documentElement.setAttribute('data-theme', initialTheme);
+
+  const themeButton = document.createElement('button');
+  themeButton.type = 'button';
+  themeButton.className = 'theme-toggle';
+  themeButton.setAttribute('aria-label', 'Switch to light theme');
+  themeButton.setAttribute('aria-pressed', initialTheme === 'dark');
+  themeButton.textContent = initialTheme === 'dark' ? '☀ Light' : '☾ Dark';
+
+  const navActions = document.querySelector('.nav-actions');
+
+  if (navActions) {
+    navActions.insertBefore(themeButton, navActions.firstChild);
+  }
+
+  themeButton.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    localStorage.setItem(themeKey, nextTheme);
+
+    themeButton.textContent = nextTheme === 'dark' ? '☀ Light' : '☾ Dark';
+    themeButton.setAttribute('aria-label', `Switch to ${nextTheme === 'dark' ? 'light' : 'dark'} theme`);
+    themeButton.setAttribute('aria-pressed', nextTheme === 'dark');
+  });
  const menu=document.querySelector('.menu-btn'),links=document.querySelector('.links');
  if(menu&&links)menu.addEventListener('click',()=>{links.classList.toggle('open');menu.setAttribute('aria-expanded',links.classList.contains('open'));menu.textContent=links.classList.contains('open')?'✕':'☰';menu.setAttribute('aria-label',links.classList.contains('open')?'Close menu':'Open menu')});
  document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>links?.classList.remove('open')));
