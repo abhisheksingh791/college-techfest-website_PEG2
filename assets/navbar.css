@@ -1,0 +1,77 @@
+/*
+ * Responsive navigation bar — College TechFest
+ * Task: Build a responsive navigation bar (Devraj Suman, PE G-2)
+ * Loaded after style.css; only navbar rules live here so other tasks are not affected.
+ */
+
+/* ---------- Header ---------- */
+.topbar{transition:background .25s,box-shadow .25s,border-color .25s}
+.topbar.scrolled{background:rgba(8,13,24,.95);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.brand{border-radius:12px}
+.brand:hover .brand-mark{transform:rotate(-8deg)}
+.brand-mark{transition:transform .25s}
+
+/* ---------- Desktop links ---------- */
+.links a{transition:color .2s,background .2s;white-space:nowrap}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links a:hover{color:var(--ink)}
+.links a:hover::after{transform:scaleX(.5)}
+.links a.active,.links a[aria-current]{color:var(--lime);background:rgba(201,243,106,.1)}
+.links a.active::after,.links a[aria-current]::after{transform:scaleX(1)}
+.links a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:999px}
+
+/* "Join the fest" inside the menu is only for mobile; desktop keeps the button */
+.links .nav-cta{display:none}
+
+/* ---------- Hamburger button ---------- */
+.menu-btn{width:44px;height:44px;padding:0;place-items:center;cursor:pointer;transition:border-color .2s,background .2s}
+.menu-btn:hover{border-color:var(--lime);background:rgba(201,243,106,.08)}
+.menu-icon{position:relative;display:block;width:20px;height:14px}
+.menu-icon span{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s,top .25s}
+.menu-icon span:nth-child(1){top:0}
+.menu-icon span:nth-child(2){top:6px}
+.menu-icon span:nth-child(3){top:12px}
+.menu-btn[aria-expanded="true"]{border-color:var(--lime);color:var(--lime)}
+.menu-btn[aria-expanded="true"] .menu-icon span:nth-child(1){top:6px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .menu-icon span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .menu-icon span:nth-child(3){top:6px;transform:rotate(-45deg)}
+
+/* ---------- Backdrop behind the open mobile menu ---------- */
+.nav-backdrop{position:fixed;inset:0;z-index:15;background:rgba(3,6,12,.6);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.nav-backdrop.show{opacity:1;visibility:visible}
+
+/* ---------- Tablet: keep desktop links on one line ---------- */
+@media (min-width:851px) and (max-width:1080px){
+  .nav{gap:14px}
+  .links{gap:2px}
+  .links a{padding:8px 9px;font-size:13px}
+  .links a::after{left:9px;right:9px}
+  .brand small{display:none}
+  .nav-actions .btn{padding:11px 16px}
+}
+
+/* ---------- Mobile menu ---------- */
+@media (max-width:850px){
+  .menu-btn{display:grid}
+  /* always in the layout so it can animate; hidden (and not focusable) until opened */
+  .links{display:flex;visibility:hidden;opacity:0;transform:translateY(-8px);pointer-events:none;
+    max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto;
+    padding:12px 20px 20px;box-shadow:0 24px 40px rgba(0,0,0,.4);
+    transition:opacity .22s,transform .22s,visibility .22s}
+  .links.open{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+  .links a{border-radius:12px;border-bottom:1px solid var(--line)}
+  .links a::after{left:0;right:auto;top:12px;bottom:12px;width:3px;height:auto;transform:scaleY(0);transform-origin:center}
+  .links a:hover::after{transform:scaleY(.5)}
+  .links a.active::after,.links a[aria-current]::after{transform:scaleY(1)}
+  .links .nav-cta{display:flex;justify-content:center;margin-top:14px;border:0;background:var(--lime);color:#101820;font-weight:800}
+  .links .nav-cta:hover{background:var(--lime);color:#101820;box-shadow:0 10px 30px rgba(201,243,106,.28)}
+  .links .nav-cta::after{display:none}
+  body.nav-locked{overflow:hidden}
+}
+@media (max-width:600px){
+  .links{max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);padding:10px 14px 18px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .links,.links a::after,.menu-icon span,.nav-backdrop,.topbar,.brand-mark{transition:none!important}
+}
