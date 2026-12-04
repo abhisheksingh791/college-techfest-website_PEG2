@@ -126,6 +126,7 @@ Suggested structure for the initial static website:
 college-techfest-website/
 │
 ├── index.html                 # Main landing page
+├── faq.html                   # Event FAQs with accessible accordion controls
 ├── README.md                  # Project documentation
 │
 ├── assets/
