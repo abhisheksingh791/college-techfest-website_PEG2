@@ -1,29 +1,281 @@
 
-document.addEventListener('DOMContentLoaded',()=>{
- const menu=document.querySelector('.menu-btn'),links=document.querySelector('.links');
- if(menu&&links)menu.addEventListener('click',()=>{links.classList.toggle('open');menu.setAttribute('aria-expanded',links.classList.contains('open'));menu.textContent=links.classList.contains('open')?'✕':'☰';menu.setAttribute('aria-label',links.classList.contains('open')?'Close menu':'Open menu')});
- document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>links?.classList.remove('open')));
- document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{const code=btn.parentElement.querySelector('code')?.textContent||'';try{await navigator.clipboard.writeText(code);btn.textContent='Copied ✓'}catch{const r=document.createRange();r.selectNodeContents(btn.parentElement.querySelector('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent='Press Ctrl+C'}setTimeout(()=>btn.textContent='Copy',1600)}));
- const reg=document.querySelector('#registration-form');if(reg)reg.addEventListener('submit',e=>{e.preventDefault();const msg=document.querySelector('#form-message');msg.textContent='Thanks! This is a front-end demo. Your details have not been saved because the project has no database yet.';msg.className='form-note ok';reg.reset()});
- const contact=document.querySelector('#contact-form');if(contact)contact.addEventListener('submit',e=>{e.preventDefault();document.querySelector('#contact-message').textContent='Message preview submitted locally. No data was stored.';contact.reset()});
- const taskGrid=document.querySelector('#task-grid');if(taskGrid){
-  const cards=[...taskGrid.querySelectorAll('.task')],search=document.querySelector('#task-search'),filters=[...document.querySelectorAll('[data-filter]')];
-  let active='all';const update=()=>{const q=(search?.value||'').toLowerCase();cards.forEach(c=>{const show=(active==='all'||c.dataset.category===active)&&c.innerText.toLowerCase().includes(q);c.hidden=!show});const vis=cards.some(c=>!c.hidden);let em=document.querySelector('.empty');if(!vis&&!em){em=document.createElement('div');em.className='empty';em.textContent='No tasks match your search.';taskGrid.appendChild(em)}else if(vis&&em)em.remove()};
-  search?.addEventListener('input',update);filters.forEach(f=>f.addEventListener('click',()=>{active=f.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===f));update()}));
-  const boxes=[...document.querySelectorAll('.task-check')],key='techfest-task-checks-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-  const render=()=>{let n=0;boxes.forEach(b=>{b.checked=!!saved[b.value];b.closest('.task').classList.toggle('done',b.checked);if(b.checked)n++});const count=document.querySelector('#done-count');if(count)count.textContent=`${n} / 34 completed`;const bar=document.querySelector('#progress-bar');if(bar)bar.style.width=(n/34*100)+'%'};
-  boxes.forEach(b=>b.addEventListener('change',()=>{saved[b.value]=b.checked;localStorage.setItem(key,JSON.stringify(saved));render()}));render();
- }
- // preselect event from card
- document.querySelectorAll('[data-event]').forEach(a=>a.addEventListener('click',()=>{const sel=document.querySelector('#event');if(sel)sel.value=a.dataset.event}));
- // scroll-spy on homepage
- const spy=[...document.querySelectorAll('.links a[href^="#"]')];
- if(spy.length&&'IntersectionObserver' in window){const map=new Map(spy.map(a=>[a.getAttribute('href').slice(1),a]));
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){spy.forEach(a=>a.classList.remove('active'));map.get(e.target.id)?.classList.add('active')}}),{rootMargin:'-45% 0px -50% 0px'});
-  map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)})}
- // back to top
- const bt=document.createElement('button');bt.className='backtop';bt.setAttribute('aria-label','Back to top');bt.textContent='↑';bt.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(bt);
- addEventListener('scroll',()=>bt.classList.toggle('show',scrollY>700),{passive:true});
- // close menu with Escape
- addEventListener('keydown',e=>{if(e.key==='Escape'&&links?.classList.contains('open')){links.classList.remove('open');menu?.focus()}});
+document.addEventListener('DOMContentLoaded', () => {
+
+  // 1. Mobile navigation
+  const menu = document.querySelector('.menu-btn');
+  const links = document.querySelector('.links');
+
+  const closeMenu = () => {
+    if (menu && links) {
+      links.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-label', 'Open menu');
+      menu.textContent = '☰';
+    }
+  };
+
+  if (menu && links) {
+    menu.addEventListener('click', () => {
+      const isOpen = links.classList.toggle('open');
+
+      menu.setAttribute('aria-expanded', String(isOpen));
+      menu.setAttribute(
+        'aria-label',
+        isOpen ? 'Close menu' : 'Open menu'
+      );
+      menu.textContent = isOpen ? '✕' : '☰';
+    });
+
+    // Close menu after selecting a navigation link
+    links.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Close menu with Escape key
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && links.classList.contains('open')) {
+        closeMenu();
+        menu.focus();
+      }
+    });
+  }
+
+  // 2. Copy buttons with accessible feedback
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    const status = document.createElement('span');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    status.className = 'small-muted';
+    btn.insertAdjacentElement('afterend', status);
+
+    btn.addEventListener('click', async () => {
+      const code = btn.parentElement.querySelector('code');
+      if (!code) return;
+
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        btn.textContent = 'Copied ✓';
+        status.textContent = 'Code copied to clipboard.';
+      } catch {
+        status.textContent = 'Clipboard unavailable. Select the code and press Ctrl+C.';
+        btn.textContent = 'Select code';
+      }
+
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        status.textContent = '';
+      }, 2500);
+    });
+  });
+
+  // 3. Registration form
+  const reg = document.querySelector('#registration-form');
+
+  if (reg) {
+    reg.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const msg = document.querySelector('#form-message');
+
+      if (msg) {
+        msg.textContent =
+          'Thanks! This is a front-end demo. Your details have not been saved because the project has no database yet.';
+        msg.className = 'form-note ok';
+      }
+
+      reg.reset();
+    });
+  }
+
+  // 4. Contact form
+  const contact = document.querySelector('#contact-form');
+
+  if (contact) {
+    contact.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const msg = document.querySelector('#contact-message');
+
+      if (msg) {
+        msg.textContent = 'Message preview submitted locally. No data was stored.';
+        msg.className = 'form-note ok';
+      }
+
+      contact.reset();
+    });
+  }
+
+  // 5. Task search and filters
+  const taskGrid = document.querySelector('#task-grid');
+
+  if (taskGrid) {
+    const cards = [...taskGrid.querySelectorAll('.task')];
+    const search = document.querySelector('#task-search');
+    const filters = [...document.querySelectorAll('[data-filter]')];
+
+    let active = 'all';
+
+    const update = () => {
+      const query = (search?.value || '').toLowerCase();
+
+      cards.forEach(card => {
+        const show =
+          (active === 'all' || card.dataset.category === active) &&
+          card.innerText.toLowerCase().includes(query);
+
+        card.hidden = !show;
+      });
+
+      const visible = cards.some(card => !card.hidden);
+      let empty = document.querySelector('.empty');
+
+      if (!visible && !empty) {
+        empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.setAttribute('role', 'status');
+        empty.textContent = 'No tasks match your search.';
+        taskGrid.appendChild(empty);
+      } else if (visible && empty) {
+        empty.remove();
+      }
+    };
+
+    search?.addEventListener('input', update);
+
+    filters.forEach(filter => {
+      filter.setAttribute(
+        'aria-pressed',
+        String(filter.dataset.filter === active)
+      );
+
+      filter.addEventListener('click', () => {
+        active = filter.dataset.filter;
+
+        filters.forEach(item => {
+          const selected = item === filter;
+          item.classList.toggle('active', selected);
+          item.setAttribute('aria-pressed', String(selected));
+        });
+
+        update();
+      });
+    });
+
+    // Save task completion status
+    const boxes = [...document.querySelectorAll('.task-check')];
+    const key = 'techfest-task-checks-v1';
+
+    let saved = {};
+
+    try {
+      saved = JSON.parse(localStorage.getItem(key) || '{}');
+    } catch {
+      saved = {};
+    }
+
+    const render = () => {
+      let count = 0;
+
+      boxes.forEach(box => {
+        box.checked = !!saved[box.value];
+        box.closest('.task')?.classList.toggle('done', box.checked);
+
+        if (box.checked) count++;
+      });
+
+      const countText = document.querySelector('#done-count');
+
+      if (countText) {
+        countText.textContent = `${count} / 34 completed`;
+      }
+
+      const bar = document.querySelector('#progress-bar');
+
+      if (bar) {
+        bar.style.width = (count / 34 * 100) + '%';
+      }
+    };
+
+    boxes.forEach(box => {
+      box.addEventListener('change', () => {
+        saved[box.value] = box.checked;
+
+        try {
+          localStorage.setItem(key, JSON.stringify(saved));
+        } catch {
+          // Progress still updates for the current page session.
+        }
+
+        render();
+      });
+    });
+
+    render();
+  }
+
+  // 6. Preselect event from event card
+  document.querySelectorAll('[data-event]').forEach(card => {
+    card.addEventListener('click', () => {
+      const select = document.querySelector('#event');
+
+      if (select) {
+        select.value = card.dataset.event;
+      }
+    });
+  });
+
+  // 7. Homepage navigation scroll indicator
+  const spy = [...document.querySelectorAll('.links a[href^="#"]')];
+
+  if (spy.length && 'IntersectionObserver' in window) {
+    const map = new Map(
+      spy.map(link => [
+        link.getAttribute('href').slice(1),
+        link
+      ])
+    );
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          spy.forEach(link => link.classList.remove('active'));
+          map.get(entry.target.id)?.classList.add('active');
+        }
+      });
+    }, {
+      rootMargin: '-45% 0px -50% 0px'
+    });
+
+    map.forEach((link, id) => {
+      const section = document.getElementById(id);
+
+      if (section) observer.observe(section);
+    });
+  }
+
+  // 8. Back to top button
+  const backTop = document.createElement('button');
+
+  backTop.type = 'button';
+  backTop.className = 'backtop';
+  backTop.setAttribute('aria-label', 'Back to top');
+  backTop.textContent = '↑';
+
+  backTop.addEventListener('click', () => {
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
+  });
+
+  document.body.appendChild(backTop);
+
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('show', window.scrollY > 700);
+  }, { passive: true });
+
 });
