@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | College Techfest</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7ff;
+            color: #222;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #10152f;
+            padding: 16px 0;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .navbar-brand:hover {
+            color: #ffbd59;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 18px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffbd59 !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #10152f, #293c83);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #ffbd59;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: auto;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #e0e4f5;
+        }
+
+        /* Common Sections */
+        .section {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            font-weight: 700;
+            color: #10152f;
+            margin-bottom: 18px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        /* Introduction */
+        .intro-box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            line-height: 1.9;
+        }
+
+        .intro-box h3 {
+            color: #293c83;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        /* Vision and Mission */
+        .info-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .info-icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            color: #293c83;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Organising Overview */
+        .organising-section {
+            background: #10152f;
+            color: white;
+        }
+
+        .organising-section .section-title {
+            color: white;
+        }
+
+        .organising-section .section-subtitle {
+            color: #cbd1e8;
+        }
+
+        .organiser-card {
+            background: #1d274f;
+            padding: 28px 20px;
+            border-radius: 12px;
+            text-align: center;
+            height: 100%;
+            border: 1px solid #35416e;
+        }
+
+        .organiser-card h4 {
+            color: #ffbd59;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .organiser-card p {
+            color: #d3d8ed;
+            margin-bottom: 0;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: #080d20;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        footer p {
+            margin: 0;
+            color: #cbd1e8;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero {
+                padding: 70px 15px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .nav-link {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="index.html">
+            TECHFEST 2026
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="about.html">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="events.html">Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container">
+        <h1>About <span>TechFest</span></h1>
+
+        <p>
+            Welcome to our College Technical Fest, a platform where
+            innovation meets creativity. We bring together talented
+            students, technology enthusiasts and innovators to
+            explore ideas, showcase skills and create opportunities.
+        </p>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">Fest Introduction</h2>
+
+        <p class="section-subtitle">
+            Discover the spirit, creativity and innovation behind our
+            annual technical celebration.
+        </p>
+
+        <div class="intro-box">
+            <h3>What is TechFest?</h3>
+
+            <p>
+                TechFest is an annual technical and cultural celebration
+                organised by our college to encourage innovation,
+                creativity and technical excellence among students.
+                It provides a common platform for students from
+                different institutions to participate in exciting
+                competitions, workshops, technical exhibitions and
+                interactive activities.
+            </p>
+
+            <p>
+                The fest aims to bridge the gap between theoretical
+                knowledge and practical implementation. Participants
+                get opportunities to demonstrate their technical
+                abilities, develop teamwork, improve communication
+                skills and interact with like-minded individuals.
+            </p>
+
+            <p>
+                Through various events and activities, TechFest
+                creates an environment of learning, collaboration
+                and healthy competition.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- VISION AND MISSION -->
+<section class="section bg-light">
+    <div class="container">
+
+        <h2 class="section-title">Our Vision & Mission</h2>
+
+        <p class="section-subtitle">
+            Building a future driven by technology, creativity
+            and collaboration.
+        </p>
+
+        <div class="row g-4">
+
+            <!-- Vision -->
+            <div class="col-md-6">
+                <div class="info-card">
+
+                    <div class="info-icon">🚀</div>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        To establish TechFest as a leading platform
+                        for innovation, technological advancement
+                        and creative thinking. We envision a community
+                        where students are inspired to become future
+                        innovators, entrepreneurs and technology leaders.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- Mission -->
+            <div class="col-md-6">
+                <div class="info-card">
+
+                    <div class="info-icon">🎯</div>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        To encourage students to explore emerging
+                        technologies, participate in practical
+                        challenges, develop problem-solving skills
+                        and collaborate with others through workshops,
+                        competitions and interactive learning experiences.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ORGANISING OVERVIEW -->
+<section class="section organising-section">
+    <div class="container">
+
+        <h2 class="section-title">Organising Overview</h2>
+
+        <p class="section-subtitle">
+            A dedicated team working together to make
+            TechFest successful and memorable.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="organiser-card">
+                    <div class="info-icon">👨‍🏫</div>
+
+                    <h4>Faculty Coordinators</h4>
+
+                    <p>
+                        Provide guidance, supervision and academic
+                        support to ensure smooth planning and execution
+                        of the fest.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="organiser-card">
+                    <div class="info-icon">👥</div>
+
+                    <h4>Organising Committee</h4>
+
+                    <p>
+                        Manage event planning, registrations,
+                        scheduling, coordination and overall
+                        fest management.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="organiser-card">
+                    <div class="info-icon">🙌</div>
+
+                    <h4>Student Volunteers</h4>
+
+                    <p>
+                        Assist participants, coordinate activities,
+                        manage event operations and ensure a
+                        welcoming experience.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p>
+            © 2026 College TechFest. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
