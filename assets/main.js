@@ -1,8 +1,10 @@
 
 document.addEventListener('DOMContentLoaded',()=>{
  const menu=document.querySelector('.menu-btn'),links=document.querySelector('.links');
- if(menu&&links)menu.addEventListener('click',()=>{links.classList.toggle('open');menu.setAttribute('aria-expanded',links.classList.contains('open'));menu.textContent=links.classList.contains('open')?'✕':'☰';menu.setAttribute('aria-label',links.classList.contains('open')?'Close menu':'Open menu')});
- document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>links?.classList.remove('open')));
+ const setMenuOpen=open=>{if(!menu||!links)return;links.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰';menu.setAttribute('aria-label',open?'Close menu':'Open menu')};
+ document.querySelectorAll('.card-icon,.orbit-dot').forEach(icon=>icon.setAttribute('aria-hidden','true'));
+ if(menu&&links)menu.addEventListener('click',()=>setMenuOpen(!links.classList.contains('open')));
+ document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
  document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{const code=btn.parentElement.querySelector('code')?.textContent||'';try{await navigator.clipboard.writeText(code);btn.textContent='Copied ✓'}catch{const r=document.createRange();r.selectNodeContents(btn.parentElement.querySelector('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent='Press Ctrl+C'}setTimeout(()=>btn.textContent='Copy',1600)}));
  const reg=document.querySelector('#registration-form');if(reg)reg.addEventListener('submit',e=>{e.preventDefault();const msg=document.querySelector('#form-message');msg.textContent='Thanks! This is a front-end demo. Your details have not been saved because the project has no database yet.';msg.className='form-note ok';reg.reset()});
  const contact=document.querySelector('#contact-form');if(contact)contact.addEventListener('submit',e=>{e.preventDefault();document.querySelector('#contact-message').textContent='Message preview submitted locally. No data was stored.';contact.reset()});
@@ -25,5 +27,5 @@ document.addEventListener('DOMContentLoaded',()=>{
  const bt=document.createElement('button');bt.className='backtop';bt.setAttribute('aria-label','Back to top');bt.textContent='↑';bt.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(bt);
  addEventListener('scroll',()=>bt.classList.toggle('show',scrollY>700),{passive:true});
  // close menu with Escape
- addEventListener('keydown',e=>{if(e.key==='Escape'&&links?.classList.contains('open')){links.classList.remove('open');menu?.focus()}});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&links?.classList.contains('open')){setMenuOpen(false);menu?.focus()}});
 });

@@ -105,3 +105,7 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
  .floating-note{left:14px;right:14px;bottom:14px}
 }
 .event-card .pill{align-self:flex-start}
+
+/* Keep keyboard focus clear on every interactive control. */
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible,.search:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-color:var(--lime);box-shadow:none}
