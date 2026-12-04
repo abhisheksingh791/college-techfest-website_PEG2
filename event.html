@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Event details for College TechFest.">
+  <title>Event Details | College TechFest</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .event-detail-page{--ed-bg:#0b1422;--ed-panel:#121f31;--ed-panel2:#182a40;--ed-line:#2b4058;--ed-text:#edf4ff;--ed-muted:#a9bad0;--ed-accent:#c7f36b;color:var(--ed-text);background:var(--ed-bg);min-height:100vh}
+    .event-detail-page *{box-sizing:border-box}
+    .ed-wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+    .ed-top{padding:22px 0;border-bottom:1px solid var(--ed-line)}
+    .ed-nav{display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .ed-brand{font-weight:900;letter-spacing:.08em;color:var(--ed-text);text-decoration:none}
+    .ed-brand span{color:var(--ed-accent)}
+    .ed-navlinks{display:flex;gap:18px;flex-wrap:wrap}
+    .ed-navlinks a,.ed-back{color:var(--ed-muted);text-decoration:none}
+    .ed-navlinks a:hover,.ed-back:hover{color:var(--ed-accent)}
+    .ed-hero{padding:64px 0 38px;background:radial-gradient(ellipse at 85% 5%,#25415b 0,transparent 42%)}
+    .ed-eyebrow{color:var(--ed-accent);font-size:.76rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+    .ed-hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:14px 0}
+    .ed-hero h1 span{color:var(--ed-accent)}
+    .ed-lead{max-width:760px;color:var(--ed-muted);font-size:1.12rem;line-height:1.75}
+    .ed-meta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
+    .ed-chip{background:var(--ed-panel2);border:1px solid var(--ed-line);border-radius:999px;padding:8px 13px;color:#dce8f5;font-size:.9rem}
+    .ed-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border-radius:10px;background:var(--ed-accent);color:#17220b;text-decoration:none;font-weight:900}
+    .ed-btn.secondary{background:var(--ed-panel2);color:var(--ed-text);border:1px solid var(--ed-line)}
+    .ed-content{padding:20px 0 70px}
+    .ed-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:18px;align-items:start}
+    .ed-card{background:linear-gradient(145deg,var(--ed-panel),#0e1928);border:1px solid var(--ed-line);border-radius:17px;padding:24px;margin:0 0 18px}
+    .ed-card h2{font-size:1.35rem;margin:0 0 13px}
+    .ed-card p,.ed-card li{color:#c5d2e1;line-height:1.75}
+    .ed-card ul{padding-left:20px;margin:8px 0}
+    .ed-schedule{width:100%;border-collapse:collapse}
+    .ed-schedule th,.ed-schedule td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--ed-line);vertical-align:top}
+    .ed-schedule th{color:var(--ed-accent);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}
+    .ed-schedule td{color:#d5e0ed}
+    .ed-aside{position:sticky;top:20px}
+    .ed-register-note{font-size:.88rem;color:var(--ed-muted)}
+    .ed-footer{border-top:1px solid var(--ed-line);padding:22px 0;color:var(--ed-muted);font-size:.9rem}
+    .ed-notice{padding:12px 14px;border:1px solid #526b46;background:#1b2a25;border-radius:10px;color:#dcecc9;font-size:.88rem}
+    @media(max-width:760px){.ed-grid{grid-template-columns:1fr}.ed-aside{position:static}.ed-nav{align-items:flex-start;flex-direction:column}.ed-navlinks{gap:12px}.ed-hero{padding-top:42px}.ed-card{padding:18px}.ed-schedule th,.ed-schedule td{padding:9px 6px;font-size:.88rem}}
+  </style>
+</head>
+<body class="event-detail-page">
+  <header class="ed-top">
+    <div class="ed-wrap ed-nav">
+      <a class="ed-brand" href="index.html">T. <span>TECHFEST</span></a>
+      <nav class="ed-navlinks" aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#events">Events</a>
+        <a href="index.html#schedule">Schedule</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="ed-hero">
+      <div class="ed-wrap">
+        <a class="ed-back" href="index.html#events">← Back to all events</a>
+        <p class="ed-eyebrow" id="event-category">TECHFEST EVENT</p>
+        <h1 id="event-title">Event <span>Details</span></h1>
+        <p class="ed-lead" id="event-description">Explore the event overview, eligibility, rules and schedule.</p>
+        <div class="ed-meta" id="event-meta" aria-label="Event information"></div>
+        <a class="ed-btn" id="hero-register" href="index.html#register">Register for this event ↗</a>
+      </div>
+    </section>
+
+    <section class="ed-content">
+      <div class="ed-wrap ed-grid">
+        <div>
+          <section class="ed-card" aria-labelledby="overview-heading">
+            <h2 id="overview-heading">Event overview</h2>
+            <p id="event-overview"></p>
+          </section>
+          <section class="ed-card" aria-labelledby="eligibility-heading">
+            <h2 id="eligibility-heading">Eligibility</h2>
+            <ul id="event-eligibility"></ul>
+          </section>
+          <section class="ed-card" aria-labelledby="rules-heading">
+            <h2 id="rules-heading">Rules &amp; guidelines</h2>
+            <ul id="event-rules"></ul>
+          </section>
+          <section class="ed-card" aria-labelledby="schedule-heading">
+            <h2 id="schedule-heading">Event schedule</h2>
+            <p class="ed-register-note">Sample schedule for the project demonstration. Confirmed timings and venues should be supplied by the organisers.</p>
+            <div style="overflow-x:auto">
+              <table class="ed-schedule">
+                <thead><tr><th>Time</th><th>Activity</th><th>Venue</th></tr></thead>
+                <tbody id="event-schedule"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <aside class="ed-aside">
+          <section class="ed-card">
+            <p class="ed-eyebrow">TAKE THE CHALLENGE</p>
+            <h2 id="aside-title">Ready to participate?</h2>
+            <p id="aside-summary">Choose this event in the registration form to save your place.</p>
+            <a class="ed-btn" id="aside-register" href="index.html#register">Register now ↗</a>
+            <p class="ed-register-note">Registration is a front-end demo. The existing website does not send or store registration data.</p>
+          </section>
+          <div class="ed-notice">Demo content: sample eligibility, rules and event timings are provided for the assignment and can be edited when official details are available.</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-wrap">© 2026 College TechFest · <a class="ed-back" href="index.html">Return to homepage</a></div>
+  </footer>
+
+  <script>
+    // One reusable page template; the URL selects which event data is rendered.
+    const eventData = {
+      "codesprint": {
+        name: "CodeSprint",
+        category: "BUILD · TEAM EVENT",
+        description: "Turn a real-world problem into a working software prototype under time pressure.",
+        team: "2–4 members",
+        format: "Programming",
+        duration: "One-day challenge",
+        overview: "CodeSprint challenges participants to identify a practical problem, plan a solution and build a working software prototype. Teams should focus on usefulness, clear problem-solving and a demonstration that explains how their idea works.",
+        eligibility: [
+          "Open to currently enrolled college students.",
+          "Teams may include 2–4 participants.",
+          "All team members should complete the event registration before the deadline."
+        ],
+        rules: [
+          "Each team must submit its own original work.",
+          "Use of libraries and tools should be acknowledged during the final demonstration.",
+          "Teams must follow the problem statement and submission instructions announced by the organisers.",
+          "Be present for the briefing and final evaluation."
+        ],
+        schedule: [
+          ["09:00 AM", "Briefing and problem statement", "Computer Lab"],
+          ["10:00 AM", "Planning and development", "Computer Lab"],
+          ["01:30 PM", "Prototype submission", "Computer Lab"],
+          ["02:30 PM", "Team demonstrations and evaluation", "Seminar Hall"]
+        ]
+      },
+      "pixel-perfect": {
+        name: "Pixel Perfect",
+        category: "DESIGN · INDIVIDUAL / TEAM",
+        description: "Design a clear, accessible digital experience around a surprise brief.",
+        team: "1–3 members",
+        format: "UI/UX design",
+        duration: "One-day challenge",
+        overview: "Pixel Perfect is a design challenge where participants translate a surprise brief into a thoughtful digital experience. Entries should communicate a clear user journey, readable content and accessible visual decisions. Participants will present their design choices to the review panel.",
+        eligibility: [
+          "Open to currently enrolled college students.",
+          "Participants may enter individually or in teams of up to 3.",
+          "Basic familiarity with digital design concepts is helpful but not compulsory."
+        ],
+        rules: [
+          "Create an original design based on the brief revealed by the organisers.",
+          "Clearly explain the target user and the problem your design addresses.",
+          "Use readable typography, sufficient contrast and accessible interaction patterns.",
+          "Submit the final design in the format and by the deadline announced at the briefing."
+        ],
+        schedule: [
+          ["09:00 AM", "Briefing and design prompt", "Design Studio"],
+          ["09:30 AM", "Research, ideation and wireframes", "Design Studio"],
+          ["12:30 PM", "Final design submission", "Design Studio"],
+          ["01:30 PM", "Presentations and evaluation", "Seminar Hall"]
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedEvent = (params.get("event") || "codesprint").toLowerCase();
+    const event = eventData[requestedEvent] || eventData.codesprint;
+
+    document.title = event.name + " | College TechFest";
+    document.getElementById("event-category").textContent = event.category;
+    document.getElementById("event-title").firstChild.textContent = event.name + " ";
+
+    document.getElementById("event-description").textContent = event.description;
+    document.getElementById("event-overview").textContent = event.overview;
+    document.getElementById("aside-title").textContent = "Join " + event.name;
+    document.getElementById("aside-summary").textContent = event.team + " · " + event.format + " · " + event.duration;
+
+    const meta = [
+      ["Team size", event.team],
+      ["Category", event.format],
+      ["Duration", event.duration]
+    ];
+    document.getElementById("event-meta").innerHTML = meta.map(([label, value]) =>
+      '<span class="ed-chip"><strong>' + label + ':</strong> ' + value + '</span>'
+    ).join("");
+
+    function renderList(id, items) {
+      document.getElementById(id).innerHTML = items.map(item => "<li></li>").join("");
+      document.getElementById(id).querySelectorAll("li").forEach((li, index) => {
+        li.textContent = items[index];
+      });
+    }
+    renderList("event-eligibility", event.eligibility);
+    renderList("event-rules", event.rules);
+
+    document.getElementById("event-schedule").innerHTML = event.schedule.map(row =>
+      "<tr>" + row.map(cell => "<td></td>").join("") + "</tr>"
+    ).join("");
+    document.querySelectorAll("#event-schedule tr").forEach((tr, rowIndex) => {
+      tr.querySelectorAll("td").forEach((td, cellIndex) => {
+        td.textContent = event.schedule[rowIndex][cellIndex];
+      });
+    });
+
+    const registerUrl = "index.html?event=" + encodeURIComponent(event.name) + "#register";
+    document.getElementById("hero-register").href = registerUrl;
+    document.getElementById("aside-register").href = registerUrl;
+  </script>
+</body>
+</html>
