@@ -105,3 +105,117 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
  .floating-note{left:14px;right:14px;bottom:14px}
 }
 .event-card .pill{align-self:flex-start}
+/* ===== Dark / Light Theme Toggle ===== */
+
+:root {
+  color-scheme: dark;
+  --bg: #080d18;
+  --panel: #101a2b;
+  --panel2: #142238;
+  --ink: #f3f6fb;
+  --muted: #b4c0d3;
+  --line: rgba(255,255,255,.12);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --panel2: #e9eef5;
+  --ink: #172235;
+  --muted: #526176;
+  --line: rgba(23,34,53,.16);
+  --shadow: 0 20px 55px rgba(30,50,80,.10);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color .25s ease, color .25s ease;
+}
+
+:root[data-theme="light"] .topbar {
+  background: rgba(245,247,251,.94);
+}
+
+:root[data-theme="light"] .card {
+  background: var(--panel);
+}
+
+:root[data-theme="light"] .hero-art {
+  background: linear-gradient(145deg,#dce8f2,#cbd9e9);
+}
+
+:root[data-theme="light"] .orbit-dot {
+  background: #dce6f0;
+  color: #172235;
+  border-color: #aabbd0;
+}
+
+:root[data-theme="light"] .field input,
+:root[data-theme="light"] .field select,
+:root[data-theme="light"] .field textarea,
+:root[data-theme="light"] .search {
+  background: #ffffff;
+  color: #172235;
+}
+
+:root[data-theme="light"] .links {
+  color: #526176;
+}
+
+:root[data-theme="light"] .links a:hover,
+:root[data-theme="light"] .links a.active {
+  color: #42610c;
+}
+
+:root[data-theme="light"] .menu-btn {
+  color: #172235;
+}
+
+:root[data-theme="light"] .toolbar {
+  background: rgba(245,247,251,.96);
+}
+
+:root[data-theme="light"] .progress {
+  background: #dce3ec;
+}
+
+:root[data-theme="light"] .code {
+  background: #e9eef5;
+  color: #172235;
+}
+
+:root[data-theme="light"] .copy {
+  background: #dce6f0;
+  color: #172235;
+}
+
+.theme-toggle {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--lime);
+  transform: translateY(-2px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .theme-toggle {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
