@@ -105,3 +105,30 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
  .floating-note{left:14px;right:14px;bottom:14px}
 }
 .event-card .pill{align-self:flex-start}
+
+
+/* ===== TechFest countdown ===== */
+.countdown-card{
+  margin-top:28px;
+  max-width:590px;
+  padding:18px 20px;
+  border:1px solid rgba(201,243,106,.28);
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(201,243,106,.09),rgba(113,217,232,.055));
+  box-shadow:0 14px 36px rgba(0,0,0,.16)
+}
+.countdown-heading{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:13px}
+.countdown-kicker{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.13em}
+.countdown-date{color:var(--muted);font-size:12px}
+.countdown-units{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.countdown-unit{padding:11px 8px;text-align:center;background:rgba(8,13,24,.58);border:1px solid var(--line);border-radius:12px}
+.countdown-unit strong{display:block;color:var(--ink);font-size:clamp(24px,4vw,34px);line-height:1.15;font-variant-numeric:tabular-nums}
+.countdown-unit span{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+.countdown-message{margin:12px 0 0;color:var(--muted);font-size:12px}
+@media(max-width:600px){
+  .countdown-card{padding:15px}
+  .countdown-heading{align-items:flex-start;flex-direction:column;gap:4px}
+  .countdown-units{gap:6px}
+  .countdown-unit{padding:10px 4px}
+  .countdown-unit span{font-size:10px}
+}
